@@ -1,0 +1,107 @@
+{% extends "sharing/base.html" %}
+
+{% block title %}Upload Files — FileShare{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7 col-lg-6">
+
+    <div class="card shadow-sm">
+      <div class="card-header py-3">
+        <h5 class="mb-0"><i class="bi bi-cloud-upload-fill me-2"></i>Upload Files</h5>
+      </div>
+      <div class="card-body p-4">
+
+        {% if error %}
+        <div class="alert alert-danger">
+          <i class="bi bi-exclamation-circle me-2"></i>{{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+
+          <!-- File selector -->
+          <div class="mb-3">
+            <label for="files" class="form-label">
+              Select Files <span style="color: var(--error);">*</span>
+            </label>
+            <input type="file" class="form-control" id="files" name="files" multiple required />
+            <div class="form-text">
+              Allowed: PDF, images, Word, Excel, PowerPoint, ZIP, TXT — max 50 MB per upload.
+            </div>
+          </div>
+
+          <!-- Notes -->
+          <div class="mb-3">
+            <label for="notes" class="form-label">Notes for receiver (optional)</label>
+            <textarea
+              class="form-control"
+              id="notes"
+              name="notes"
+              rows="3"
+              placeholder="Add a message for the person downloading these files..."
+            ></textarea>
+          </div>
+
+          <!-- Custom code -->
+          <div class="mb-3">
+            <label for="code" class="form-label">Custom code (optional)</label>
+            <input
+              type="text"
+              class="form-control"
+              id="code"
+              name="code"
+              placeholder="Leave blank to auto-generate"
+              maxlength="20"
+            />
+            <div class="form-text">If left blank, a random 6-character code will be generated.</div>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label for="password" class="form-label">Password (optional)</label>
+            <input
+              type="password"
+              class="form-control"
+              id="password"
+              name="password"
+              placeholder="Leave blank for no password"
+            />
+          </div>
+
+          <!-- Expiry -->
+          <div class="mb-4">
+            <label for="expiry_days" class="form-label">Link expires after (days)</label>
+            <input
+              type="number"
+              class="form-control"
+              id="expiry_days"
+              name="expiry_days"
+              value="3"
+              min="1"
+              max="30"
+            />
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 py-2">
+            <i class="bi bi-upload me-2"></i>Upload Files
+          </button>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- Retrieve link -->
+    <div class="text-center mt-3">
+      <p style="color: var(--text2);">
+        Already have a code?
+        <a href="/retrieve/" style="color: var(--accent); text-decoration: none; font-weight: 500;">
+          Retrieve files →
+        </a>
+      </p>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
