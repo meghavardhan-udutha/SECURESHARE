@@ -59,6 +59,15 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "fileshare.wsgi.application"
 
+# Write the CA cert from env variable to a temp file
+ca_cert_content = os.getenv('CA_CERT')
+if ca_cert_content:
+    ca_cert_path = '/tmp/ca.pem'
+    with open(ca_cert_path, 'w') as f:
+        f.write(ca_cert_content)
+else:
+    ca_cert_path = os.path.join(BASE_DIR, 'ca.pem')
+
 # MySQL database hosted on Aiven
 DATABASES = {
     "default": {
@@ -67,9 +76,9 @@ DATABASES = {
         "USER": os.environ.get("DB_USER"),
         "PASSWORD": os.environ.get("DB_PASSWORD"),
         "HOST": os.environ.get("DB_HOST"),
-        "PORT": os.environ.get("DB_PORT", "3306"),
+        "PORT": os.environ.get("DB_PORT"),
         "OPTIONS": {
-            "ssl": { 'ca': os.path.join(BASE_DIR, 'ca.pem')},  # Aiven requires SSL; set ca path if needed
+            'ssl': {'ca': ca_cert_path},  # Aiven requires SSL; set ca path if needed
         },
     }
 }
